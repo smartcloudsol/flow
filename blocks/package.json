@@ -152,7 +152,7 @@
     "**/cosmiconfig/yaml": "^1.10.3",
     "@wordpress/scripts/@wordpress/eslint-plugin/cosmiconfig/yaml": "^1.10.3",
     "@wordpress/scripts/postcss-loader/cosmiconfig/yaml": "^1.10.3",
-    "dompurify": "^3.4.17",
+    "dompurify": "3.5.0",
     "esbuild": "^0.28.2",
     "fast-xml-builder": "^1.3.0",
     "fast-xml-parser": "^5.10.1",
@@ -198,7 +198,7 @@
     "cosmiconfig": {
       "yaml": "^1.10.3"
     },
-    "dompurify": "^3.4.16",
+    "dompurify": "3.5.0",
     "esbuild": "^0.28.2",
     "fast-xml-builder": "^1.3.0",
     "fast-xml-parser": "^5.10.1",
