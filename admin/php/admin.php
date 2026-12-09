@@ -48,6 +48,7 @@ final class Admin
         require_once __DIR__ . '/placement-inspection.php';
         PlacementInspection::registerHooks();
         add_filter('smartcloud_wpsuite_admin_capabilities', array($this, 'registerHubCapabilities'));
+        add_filter('smartcloud_wpsuite_mcp_flow_catalog_script', array(self::class, 'registerFlowCatalogAdapter'));
         add_action('pre_get_posts', array($this, 'filterPatternListQuery'));
     }
 
@@ -437,6 +438,22 @@ final class Admin
         wp_enqueue_script('smartcloud-flow-backend-check', SMARTCLOUD_FLOW_URL . 'admin/backend-readiness.js',
             array_merge($asset['dependencies'] ?? array(), array('smartcloud-flow-main-script')),
             $asset['version'] ?? SMARTCLOUD_FLOW_VERSION, array('in_footer' => true, 'strategy' => 'defer'));
+    }
+
+    public static function registerFlowCatalogAdapter(): string
+    {
+        $assetPath = SMARTCLOUD_FLOW_PATH . 'admin/flow-catalog-adapter.asset.php';
+        if (!current_user_can('manage_options') || !is_readable($assetPath)) {
+            return '';
+        }
+        flow()->enqueueAdminRuntimeAssets();
+        $asset = require $assetPath;
+        $handle = 'smartcloud-flow-mcp-catalog';
+        wp_register_script($handle, SMARTCLOUD_FLOW_URL . 'admin/flow-catalog-adapter.js',
+            array_merge($asset['dependencies'], array('smartcloud-flow-main-script')),
+            $asset['version'], array('in_footer' => true, 'strategy' => 'defer'));
+        wp_set_script_translations($handle, 'smartcloud-flow', SMARTCLOUD_FLOW_PATH . 'languages');
+        return $handle;
     }
 
     public function renderPage(): void
