@@ -22,6 +22,7 @@ class FlowAdminSettings
         public bool $formsBackendSyncEnabled = true,
         public bool $formsAllowPermanentDelete = false,
         public array $highlightedSubmissionActions = ['seen', 'resolved', 'completed'],
+        public bool $formsMcpDraftSyncEnabled = false,
     ) {
     }
 
@@ -58,6 +59,7 @@ class FlowAdminSettings
                 formsBackendSyncEnabled: (bool) ($raw->formsBackendSyncEnabled ?? true),
                 formsAllowPermanentDelete: (bool) ($raw->formsAllowPermanentDelete ?? false),
                 highlightedSubmissionActions: self::normalizeHighlightedSubmissionActions($raw->highlightedSubmissionActions ?? null),
+                formsMcpDraftSyncEnabled: ($raw->formsMcpDraftSyncEnabled ?? false) === true,
             );
         }
 
@@ -76,6 +78,7 @@ class FlowAdminSettings
             formsBackendSyncEnabled: (bool) ($arr['formsBackendSyncEnabled'] ?? true),
             formsAllowPermanentDelete: (bool) ($arr['formsAllowPermanentDelete'] ?? false),
             highlightedSubmissionActions: self::normalizeHighlightedSubmissionActions($arr['highlightedSubmissionActions'] ?? null),
+            formsMcpDraftSyncEnabled: ($arr['formsMcpDraftSyncEnabled'] ?? false) === true,
         );
     }
 }

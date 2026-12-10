@@ -897,7 +897,8 @@ final class Provider extends Product_Provider_Base
         $status = array(
             'form_block_registered' => $this->block_registered('smartcloud-flow/form'),
             'backend_sync_enabled' => !is_object($settings) || !isset($settings->formsBackendSyncEnabled) || (bool) $settings->formsBackendSyncEnabled,
-            'server_side_sync_service_exists' => false,
+            'server_side_sync_service_exists' => class_exists('\SmartCloud\WPSuite\Flow\McpFormDraftSync') && defined('WPSUITE_MCP_RELAY'),
+            'server_side_draft_sync_enabled' => is_object($settings) && ($settings->formsMcpDraftSyncEnabled ?? false) === true,
             'sync_mode' => 'editor-resave-required',
             'draft_runtime_available' => $this->block_registered('smartcloud-flow/save-draft-button'),
             'operations_available' => $this->block_registered('smartcloud-flow/operations'),

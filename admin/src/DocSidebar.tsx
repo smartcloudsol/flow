@@ -46,21 +46,25 @@ const pages = {
       </Text>
       <Title order={3} mt="md" id="forms-backend-sync">
         <span className="highlightable">
-          {__("Forms Backend Sync", TEXT_DOMAIN)}
+          {__("Sync forms on Gutenberg save", TEXT_DOMAIN)}
         </span>
       </Title>
       <Text>
         {__(
-          "When enabled, Flow forms are automatically synced to your backend when you save posts containing form blocks. This creates a backend form definition that's used for submission handling and workflow triggers.",
+          "When you save a Flow form in Gutenberg, the editor sends its definition to the backend. The backend uses that definition to handle submissions and workflow triggers.",
           TEXT_DOMAIN,
         )}
       </Text>
       <Text mt="xs">
         {__(
-          "Disable this if you want to manage forms manually or if you're working in a development environment where backend sync is not needed.",
+          "After an MCP edit, open the form in Gutenberg and save it. When Backend Sync reports success, save again to retain the form ID. Forms using a custom endpoint keep that endpoint.",
           TEXT_DOMAIN,
         )}
       </Text>
+      <Title order={3} mt="md" id="forms-mcp-draft-sync">
+        <span className="highlightable">{__("Allow MCP form draft synchronization", TEXT_DOMAIN)}</span>
+      </Title>
+      <Text>{__("Enable this to let authorized Admin MCP clients sync an exact saved Composer draft through the site’s Flow broker. The broker stores it as disabled. The setting requires a compatible Flow deployment and a paired Admin MCP connection.", TEXT_DOMAIN)}</Text>
       <Title order={3} mt="md" id="enable-powered-by">
         <span className="highlightable">
           {__('Hide "Powered by" attribution', TEXT_DOMAIN)}

@@ -541,7 +541,8 @@ final class Admin
             debugLoggingEnabled: $debugLoggingEnabled,
             formsBackendSyncEnabled: (bool) ($settings_param['formsBackendSyncEnabled'] ?? true),
             formsAllowPermanentDelete: (bool) ($settings_param['formsAllowPermanentDelete'] ?? false),
-            highlightedSubmissionActions: is_array($settings_param['highlightedSubmissionActions'] ?? null) ? $settings_param['highlightedSubmissionActions'] : ['seen', 'resolved', 'completed']
+            highlightedSubmissionActions: is_array($settings_param['highlightedSubmissionActions'] ?? null) ? $settings_param['highlightedSubmissionActions'] : ['seen', 'resolved', 'completed'],
+            formsMcpDraftSyncEnabled: ($settings_param['formsMcpDraftSyncEnabled'] ?? $this->settings->formsMcpDraftSyncEnabled ?? false) === true
         );
 
         // Frissített beállítások mentése

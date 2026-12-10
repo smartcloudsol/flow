@@ -45,6 +45,13 @@ class FormSyncMeta
     public static function getFormId(int $post_id): ?string
     {
         if (BackendProfileState::context() !== null && self::$renderSourcePostId !== null) $post_id = self::$renderSourcePostId;
+        $editorFormId = self::getEditorFormId($post_id);
+        if ($editorFormId !== null || !class_exists(McpFormDraftSync::class)) return $editorFormId;
+        return McpFormDraftSync::receipt($post_id)['formId'] ?? null;
+    }
+
+    public static function getEditorFormId(int $post_id): ?string
+    {
         $formId = get_post_meta($post_id, BackendProfileState::metaKey(self::META_FORM_ID), true);
         return $formId ? (string) $formId : null;
     }
@@ -59,7 +66,9 @@ class FormSyncMeta
     public static function setFormId(int $post_id, ?string $formId): bool
     {
         if ($formId === null) {
-            return delete_post_meta($post_id, BackendProfileState::metaKey(self::META_FORM_ID));
+            $deleted = delete_post_meta($post_id, BackendProfileState::metaKey(self::META_FORM_ID));
+            $cleared = class_exists(McpFormDraftSync::class) && McpFormDraftSync::clearReceipt($post_id);
+            return $deleted || $cleared;
         }
 
         Logger::debug('Setting form backend sync ID', [
@@ -233,6 +242,14 @@ class FormSyncMeta
             'lastError' => self::getLastError($post_id),
             'sourceKind' => self::getSourceKind($post_id),
         ];
+        if (class_exists(McpFormDraftSync::class) && self::getEditorFormId($post_id) === null) {
+            $receipt = McpFormDraftSync::receipt($post_id);
+            if ($receipt) {
+                $result['syncStatus'] = 'synced';
+                $result['lastSynced'] = $receipt['lastSynced'] ?? null;
+                $result['sourceKind'] = 'post';
+            }
+        }
         $profile = BackendProfileState::context();
         if ($profile !== null) $result['backendProfile'] = ['id' => $profile['id'], 'bindingRevision' => (int) ($profile['bindingRevision'] ?? 0)];
         return $result;
@@ -248,7 +265,7 @@ class FormSyncMeta
     {
         Logger::info('Clearing all form sync metadata', ['post_id' => $post_id]);
 
-        delete_post_meta($post_id, BackendProfileState::metaKey(self::META_FORM_ID));
+        self::setFormId($post_id, null);
         delete_post_meta($post_id, BackendProfileState::metaKey(self::META_SYNC_HASH));
         delete_post_meta($post_id, BackendProfileState::metaKey(self::META_SYNC_STATUS));
         delete_post_meta($post_id, BackendProfileState::metaKey(self::META_LAST_SYNCED));

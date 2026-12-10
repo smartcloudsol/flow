@@ -5,7 +5,7 @@
  * Description:       Multi-step forms with save and resume, discussions, ratings, static WordPress delivery, and optional AWS workflows.
  * Requires at least: 6.9
  * Requires PHP:      8.1
- * Version:           1.4.19
+ * Version:           1.4.21
  * Author:            Smart Cloud Solutions Inc.
  * Author URI:        https://smart-cloud-solutions.com
  * License:           MIT
@@ -17,7 +17,7 @@
 
 namespace SmartCloud\WPSuite\Flow;
 
-const VERSION = '1.4.19';
+const VERSION = '1.4.21';
 
 if (!defined('ABSPATH')) {
     exit;
@@ -1271,6 +1271,7 @@ __flowGlobal.WpSuite.constants.flow = ' . wp_json_encode($constants) . ';
         }
         if (class_exists('\SmartCloud\WPSuite\Flow\Admin')) {
             $this->admin = new \SmartCloud\WPSuite\Flow\Admin();
+            require_once SMARTCLOUD_FLOW_PATH . 'includes/mcp-form-draft-sync.php';
         }
     }
 

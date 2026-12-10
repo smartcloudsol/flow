@@ -88,6 +88,7 @@ export interface FlowSettings {
 
   /** Whether to enable backend sync for form definitions. */
   formsBackendSyncEnabled?: boolean;
+  formsMcpDraftSyncEnabled?: boolean;
 
   /** Whether to allow permanent deletion of forms (vs archive). */
   formsAllowPermanentDelete?: boolean;

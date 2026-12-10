@@ -5,7 +5,7 @@ Tags: forms, workflows, gutenberg, aws, automation
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.4.19
+Stable tag: 1.4.21
 License: MIT
 License URI: https://mit-license.org/
 Text Domain: smartcloud-flow
@@ -220,6 +220,12 @@ The bundled WP Suite Hub admin originates from the `wpsuite-admin/` module in ht
 Flow Pro includes additional functionality such as backend-powered submissions management, templates, workflows, and webhook dispatching. The code that enables these paid features is distributed to Pro users but is not published in the public repository.
 
 == Changelog ==
+
+= 1.4.21 =
+* Add an opt-in Admin MCP setting to sync the exact saved Flow form revision from a Composer draft through a compatible Flow backend.
+
+= 1.4.20 =
+* Update the bundled WP Suite Hub to 2.7.20 with Admin MCP guidance for workflow activation and deactivation requests.
 
 = 1.4.19 =
 * Update the shared WP Suite Hub with category controls for the Public Flow catalog.
@@ -523,6 +529,12 @@ Flow Pro includes additional functionality such as backend-powered submissions m
 * Optional Pro integration with the WP Suite Flow Backend and Gatey-aware authenticated API access.
 
 == Upgrade Notice ==
+
+= 1.4.21 =
+Admin MCP draft sync requires Agent Composer 1.5.26 and the Flow broker from Cloud Deployment 1.1.43. Enable it in Forms & Workflows → General when ready.
+
+= 1.4.20 =
+Update your WP Suite plugins together. MCP workflow activation requests require a compatible relay and an explicit permission grant.
 
 = 1.4.9 =
 Updates the shared WP Suite Hub for more reliable passkey MFA status and preserves existing authenticator preferences.

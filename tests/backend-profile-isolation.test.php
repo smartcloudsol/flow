@@ -6,15 +6,33 @@ namespace SmartCloud\WPSuite\Flow {
 }
 namespace {
     define('ABSPATH', __DIR__ . '/');
+    define('SMARTCLOUD_FLOW_SLUG', 'smartcloud-flow');
     $profile = null; $meta = []; $checks = 0;
+    $options = []; $blocks = [];
+    final class WP_Post { public function __construct(public int $ID, public string $post_content) {} }
+    final class WP_Error { public function __construct(public string $code, string $message, array $data) {} }
+    final class WP_Block_Type_Registry {
+        public static function get_instance(): self { return new self(); }
+        public function get_registered(string $name): ?object { return null; }
+    }
     function apply_filters(string $hook, mixed $value): mixed { return $hook === 'smartcloud_wpsuite_backend_profile_context' ? $GLOBALS['profile'] : $value; }
+    function get_current_blog_id(): int { return 1; }
+    function get_option(string $key, mixed $default): mixed { return $GLOBALS['options'][$key] ?? $default; }
+    function parse_blocks(string $content): array { return $GLOBALS['blocks']; }
+    function is_wp_error(mixed $value): bool { return $value instanceof WP_Error; }
     function get_post_meta(int $id, string $key, bool $single): mixed { return $GLOBALS['meta'][$id][$key] ?? ''; }
     function update_post_meta(int $id, string $key, mixed $value): bool { $GLOBALS['meta'][$id][$key] = $value; return true; }
+    function add_post_meta(int $id, string $key, mixed $value, bool $unique): bool {
+        return !isset($GLOBALS['meta'][$id][$key]) && update_post_meta($id, $key, $value);
+    }
     function delete_post_meta(int $id, string $key): bool { unset($GLOBALS['meta'][$id][$key]); return true; }
     function check(bool $value, string $message): void { $GLOBALS['checks']++; if (!$value) throw new RuntimeException($message); }
     require __DIR__ . '/../admin/php/form-sync-meta.php';
+    require __DIR__ . '/../admin/php/model.php';
+    require __DIR__ . '/../includes/mcp-form-draft-sync.php';
     use SmartCloud\WPSuite\Flow\FormSyncMeta;
     use SmartCloud\WPSuite\Flow\BackendProfileState;
+    use SmartCloud\WPSuite\Flow\McpFormDraftSync;
 
     FormSyncMeta::setFormId(10, 'existing-development-form');
     FormSyncMeta::setSyncHash(10, 'same-content-hash');
@@ -56,5 +74,30 @@ namespace {
     check($meta[11]['workflows_backend_form_id__wpsuite_production'] === 'old-production-form', 'Replacement overwrote historical form metadata.');
     FormSyncMeta::clearAllSyncMeta(11);
     check($meta === $oldMeta, 'Replacement reset changed historical metadata.');
+
+    check(!McpFormDraftSync::enabled(), 'The migration must leave MCP sync off by default.');
+    $options[BackendProfileState::optionName(SMARTCLOUD_FLOW_SLUG)] = ['formsMcpDraftSyncEnabled' => true];
+    check(McpFormDraftSync::enabled(), 'The active backend profile can opt in.');
+    $blocks = [['blockName' => 'smartcloud-flow/form', 'attrs' => ['formName' => 'Contact'], 'innerBlocks' => [
+        ['blockName' => 'smartcloud-flow/select-field', 'attrs' => ['name' => 'topic', 'optionsText' => "Sales|sales\nSupport|support"]],
+    ]]];
+    $draft = new WP_Post(12, 'first saved content');
+    $revision = 'afb29d7c-532d-4c64-bd7d-31d47743060b';
+    $snapshot = McpFormDraftSync::prepare($draft, $revision);
+    check($snapshot['definition']['fields'][0]['options'][1] === ['label' => 'Support', 'value' => 'support'], 'The saved option must keep its exact label and value.');
+    $receipt = ['formId' => 'mcp:account:site:12', 'revision' => $snapshot['revision']];
+    check(FormSyncMeta::getFormId(12) === null, 'A draft snapshot alone must not create a binding.');
+    $changed = new WP_Post(12, 'changed saved content');
+    check(McpFormDraftSync::confirm($changed, $revision, $receipt) instanceof WP_Error, 'A receipt cannot bind different saved content.');
+    check(McpFormDraftSync::confirm($draft, $revision, $receipt)['status'] === 'synced-draft', 'An exact successful receipt binds the form.');
+    check(FormSyncMeta::getFormId(12) === $receipt['formId'], 'The editor can reuse the synced form ID.');
+    $profile['bindingRevision'] = 3; $profile['stateNamespace'] = 'production/bindings/3';
+    check(!McpFormDraftSync::enabled() && FormSyncMeta::getFormId(12) === null, 'Rebinding the profile cannot inherit the switch or form ID.');
+    check(McpFormDraftSync::confirm($draft, $revision, $receipt) instanceof WP_Error, 'Rebinding invalidates a prior receipt.');
+    $profile['bindingRevision'] = 2; $profile['stateNamespace'] = 'production/bindings/2';
+    FormSyncMeta::clearAllSyncMeta(12);
+    check(FormSyncMeta::getFormId(12) === null, 'Clearing the sync state must clear the draft receipt.');
+    FormSyncMeta::setFormId(12, 'gutenberg-form');
+    check(McpFormDraftSync::prepare($draft, $revision) instanceof WP_Error, 'A prior Gutenberg form cannot be taken over.');
     echo "Flow backend profile isolation: {$checks} checks PASS\n";
 }

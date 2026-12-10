@@ -95,6 +95,7 @@ interface Site {
 }
 
 type AdminFlowSettings = FlowSettings & {
+  formsMcpDraftSyncEnabled?: boolean;
   highlightedSubmissionActions?: HighlightedSubmissionAction[];
 };
 
@@ -313,6 +314,7 @@ export default function Main({ nonce, settings, store }: MainProps) {
       enablePoweredBy: settings?.enablePoweredBy || false,
       debugLoggingEnabled: settings?.debugLoggingEnabled || false,
       formsBackendSyncEnabled: settings?.formsBackendSyncEnabled ?? true,
+      formsMcpDraftSyncEnabled: settings?.formsMcpDraftSyncEnabled ?? false,
       formsAllowPermanentDelete: settings?.formsAllowPermanentDelete || false,
       highlightedSubmissionActions: settings?.highlightedSubmissionActions
         ?.length
@@ -772,13 +774,13 @@ export default function Main({ nonce, settings, store }: MainProps) {
                   }
                   label={
                     <InfoLabel
-                      text={__("Forms Backend Sync", TEXT_DOMAIN)}
+                      text={__("Sync forms on Gutenberg save", TEXT_DOMAIN)}
                       scrollToId="forms-backend-sync"
                       onOpen={openInfo}
                     />
                   }
                   description={__(
-                    "Automatically sync form definitions to the backend when saving posts. Disable this for development environments or manual form management.",
+                    "Send the form definition to the Flow backend when you save it in the WordPress block editor.",
                     TEXT_DOMAIN,
                   )}
                   onChange={(values: string[]) =>
@@ -795,6 +797,17 @@ export default function Main({ nonce, settings, store }: MainProps) {
                     disabled={isSaving}
                   />
                 </Switch.Group>
+
+                <Switch
+                  label={<InfoLabel text={__("Allow MCP form draft synchronization", TEXT_DOMAIN)} scrollToId="forms-mcp-draft-sync" onOpen={openInfo} />}
+                  description={__("Allow authorized Admin MCP clients to sync their saved Flow drafts through a compatible Flow backend.", TEXT_DOMAIN)}
+                  checked={settingsFormData.formsMcpDraftSyncEnabled === true}
+                  onChange={(event) => {
+                    const checked = event.currentTarget.checked;
+                    setSettingsFormData((previous) => ({ ...previous, formsMcpDraftSyncEnabled: checked }));
+                  }}
+                  disabled={isSaving}
+                />
 
                 <Switch.Group
                   defaultValue={
