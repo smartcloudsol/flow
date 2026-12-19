@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 
 use SmartCloud\WPSuite\Flow\Logger;
 
-const SMARTCLOUD_WPSUITE_FLOW_HUB_VERSION = '2.7.20';
+const SMARTCLOUD_WPSUITE_FLOW_HUB_VERSION = '2.7.21';
 
 final class FlowHubLoader
 {
