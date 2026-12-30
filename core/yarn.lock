@@ -1034,27 +1034,27 @@
   resolved "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.68.0.tgz#3d82b1bb57754a15cd05a5223189cdd3e6e96bcd"
   integrity sha512-e/NRJFl48wL5DFNSzQrvm4kaB5dzNNmqWjIJ6And2Sjuw4klO3w3TXMvCAEF1tHTrQQgpOD4QVkBE/92/yBGrQ==
 
-"@smart-cloud/aws-amplify-ui-react-core@3.6.8-smart-cloud.1":
-  version "3.6.8-smart-cloud.1"
-  resolved "https://registry.npmjs.org/@smart-cloud/aws-amplify-ui-react-core/-/aws-amplify-ui-react-core-3.6.8-smart-cloud.1.tgz#6852cc1d06e7ae7513f96142bde4f2633fd046ae"
-  integrity sha512-BwiAShz76pgsv0R2E2f34P04ScvBsKigjC4RtqwcBPVoVHMRXWty++I7a649iXgnzNJwX8pDIi/JCGhY6sd3AQ==
+"@smart-cloud/aws-amplify-ui-react-core@3.6.8":
+  version "3.6.8"
+  resolved "https://registry.npmjs.org/@smart-cloud/aws-amplify-ui-react-core/-/aws-amplify-ui-react-core-3.6.8.tgz#8841f66e07f70821c40718a9f1a3f786bb5ac3c9"
+  integrity sha512-WDdGrS+oq/7BRYIM4RL0aB7PjhlFDWloXNoYSovTrTMgpNhWByCwMYZFQp20k4+2oD3///SoaKuNm+5KmBZNaQ==
   dependencies:
-    "@smart-cloud/aws-amplify-ui" "6.15.8-smart-cloud.1"
+    "@smart-cloud/aws-amplify-ui" "6.15.8"
     "@xstate/react" "^3.2.2"
     lodash "4.18.1"
     react-hook-form "7.53.2"
     xstate "^4.33.6"
 
-"@smart-cloud/aws-amplify-ui-react@6.15.8-smart-cloud.1":
-  version "6.15.8-smart-cloud.1"
-  resolved "https://registry.npmjs.org/@smart-cloud/aws-amplify-ui-react/-/aws-amplify-ui-react-6.15.8-smart-cloud.1.tgz#c83efe8d921b418bf0e97ec0b47af145e4f8c570"
-  integrity sha512-bXJvTpLiXGofG/MF2znrj5bnqMO8rX6qoXrrcEsa1vIpTyCXUe6MseFaqxxrMzfUCNK5/4KglfqHmOc3RECFqA==
+"@smart-cloud/aws-amplify-ui-react@6.15.8":
+  version "6.15.8"
+  resolved "https://registry.npmjs.org/@smart-cloud/aws-amplify-ui-react/-/aws-amplify-ui-react-6.15.8.tgz#27f3ee0964361a4a6faf4f5be0b35222c3a9aedd"
+  integrity sha512-rZIf8zWpLs0s9ElZ9m81rzaiXHod5ctzjfY7e47/0EW7fF0NNx/H4ez4JSO4KJwTyfUlu/3nactQ0AT8eqhOQg==
   dependencies:
     "@radix-ui/react-direction" "^1.1.0"
     "@radix-ui/react-dropdown-menu" "^2.1.10"
     "@radix-ui/react-slider" "^1.3.2"
-    "@smart-cloud/aws-amplify-ui" "6.15.8-smart-cloud.1"
-    "@smart-cloud/aws-amplify-ui-react-core" "3.6.8-smart-cloud.1"
+    "@smart-cloud/aws-amplify-ui" "6.15.8"
+    "@smart-cloud/aws-amplify-ui-react-core" "3.6.8"
     "@xstate/react" "^3.2.2"
     country-data-list "^1.6.0"
     country-flag-icons "^1.6.13"
@@ -1062,19 +1062,19 @@
     qrcode "1.5.0"
     tslib "^2.5.2"
 
-"@smart-cloud/aws-amplify-ui@6.15.8-smart-cloud.1":
-  version "6.15.8-smart-cloud.1"
-  resolved "https://registry.npmjs.org/@smart-cloud/aws-amplify-ui/-/aws-amplify-ui-6.15.8-smart-cloud.1.tgz#43de1947cfafbff44e78c1f6a7eb9431c75567a6"
-  integrity sha512-+j85M2pk4q4lsclneZRUv8e+cyWOMIcGGb0h8oc18k2jnQUg3rD/ZmAB+6MwYaLGGmMjg4eZ7ZG+aP1CZ0mnfQ==
+"@smart-cloud/aws-amplify-ui@6.15.8":
+  version "6.15.8"
+  resolved "https://registry.npmjs.org/@smart-cloud/aws-amplify-ui/-/aws-amplify-ui-6.15.8.tgz#4a47425fee3381905a5e93979ea0f9a8bcfd90b7"
+  integrity sha512-E3As/U+anTT814fhBLU4dbN5J/kjo8iLSdn4JWdgud/sal19x6pWaDOfKjyHV8fjYYB0ikuZAmBh6oD9Cjtkhw==
   dependencies:
     csstype "^3.1.1"
     lodash "4.18.1"
     tslib "^2.5.2"
 
-"@smart-cloud/gatey-core@^2.4.4":
-  version "2.4.4"
-  resolved "https://registry.npmjs.org/@smart-cloud/gatey-core/-/gatey-core-2.4.4.tgz#e68a45ea7121f09eeca35f05af682d005979e3e5"
-  integrity sha512-Fva0XWgED1e+ur62kgM/Y8PhX9IYCS1/qYIQsPnLr8BEtrlBr1AQOECFGchADGHIMFMjU6EtSYqeHhKK0V0ldg==
+"@smart-cloud/gatey-core@^2.4.5":
+  version "2.4.5"
+  resolved "https://registry.npmjs.org/@smart-cloud/gatey-core/-/gatey-core-2.4.5.tgz#8791b3374f1abdfe718075bc77b899cc08d6a521"
+  integrity sha512-Cpvw/QoChzTJro+SXp02OVM1627dsnd7lIsrOCVJf+CPNaFmeI5K38JfNQV/wgHXDroNBbEBYA2ljepV7j37Gw==
   dependencies:
     "@smart-cloud/wpsuite-core" "^2.5.2"
 

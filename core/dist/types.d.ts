@@ -40,6 +40,7 @@ export interface FlowSettings {
     debugLoggingEnabled?: boolean;
     /** Whether to enable backend sync for form definitions. */
     formsBackendSyncEnabled?: boolean;
+    formsMcpDraftSyncEnabled?: boolean;
     /** Whether to allow permanent deletion of forms (vs archive). */
     formsAllowPermanentDelete?: boolean;
     /** Highlighted quick status actions shown on the submission detail popup. */
